@@ -17,13 +17,17 @@ From wireframes / decisions:
 
 ## Manual entry loop (decided UX)
 
-1. **Pick the piece** — Only pieces that can move (for the side to move) are highlighted.
-2. **See legal squares** — Destinations for that piece; captures marked differently (per slide deck).
-3. **Tap the real move** — Match the physical board; this is notation, not “playing against the phone.”
-4. **Confirm** — Move is logged, optional sound plays, turn flips.
-5. **Undo** — Always available; removes the last confirmed ply (and restores prior side to move).
+1. **Pick the piece type** — Picture buttons for king, queen, rook, bishop, knight, and pawn, in the color of the side to move. Offer only types with at least one legal move.
+2. **See the board** — Highlight only the legal destinations for that type. Keep every piece visible so the user can match the real position.
+3. **Tap the real move** — If only one piece of that type can reach the square, the move is known. If two or more can, ask which one moved by highlighting them.
+4. **Confirm** — Move is logged, optional sound plays, turn passes.
+5. **Back and Undo** — Back returns to the piece choice before confirming. Undo removes the last confirmed ply.
 
-Helper copy on the wireframe lists destinations in algebraic form (e.g. “Knight: f3, h3, e2”) even though the **physical** board may have no coordinates—the phone may show coordinates; the wooden board need not.
+**Why:** choosing from at most six pictures is quicker than hunting for a piece on a small board, especially for the opponent’s pieces at the far side.
+
+**Point of view:** the board stays as the user sees the real one from their seat and never flips between turns.
+
+**Piece images:** the Cburnett set on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chess_klt45.svg) is offered under several licenses, including BSD. Using it under BSD means including its copyright and license notice in the app credits. Check each file’s license page before shipping.
 
 ### What manual mode must not do
 
@@ -43,7 +47,7 @@ Helper copy on the wireframe lists destinations in algebraic form (e.g. “Knigh
 ### En passant
 
 - Treated as a normal capture destination on the legal-square set when ep is legal.
-- User picks the pawn, taps the ep capture square, confirms.
+- User picks Pawn, taps the ep capture square, confirms.
 - Rules library must expose ep targets so the UI does not special-case beyond capture styling.
 - **Assumption:** no separate “en passant” button—destination tap is enough.
 
@@ -55,9 +59,9 @@ Helper copy on the wireframe lists destinations in algebraic form (e.g. “Knigh
 
 ### Ambiguous pieces
 
-- Disambiguation is automatic if the user **selects the piece instance on the board** first (from-square is known), then a destination.
-- Legal-square dots are only for the selected piece, so two knights never collide in UX the way SAN ambiguity does.
-- If voice/camera later propose SAN only, disambiguation rules become harder—manual’s piece-first model is the reliability baseline.
+- Because the user picks a type, not a specific piece, two knights, rooks, or pawns may reach the same square.
+- Then ask which one moved, and have the user tap that piece on the board before Confirm.
+- Voice and camera will need the same “which one?” step.
 
 ### Illegal moves
 
@@ -81,18 +85,23 @@ Helper copy on the wireframe lists destinations in algebraic form (e.g. “Knigh
 - Works without coordinates on the physical board; phone may still show algebraic helpers.
 - **Assumption:** flipping mid-game is not required for v1.
 
-## PGN import
+## Games from Chess.com and Lichess
 
-- Alternate `input_mode: import`.
-- Must validate legality move-by-move; reject or stop with a clear error on illegal PGN.
-- After import, same review/analysis pipeline as recorded games.
-- Mapping of PGN headers to opponent name, result, time control should be best-effort; **not fully specified**.
+Replaces PGN file import: casual players rarely record moves, so they have no file to import.
+
+- User connects an account and picks which games to bring in. Both services supply PGN behind the scenes; the user never handles it.
+- **Chess.com:** its [public data API](https://www.chess.com/announcements/view/published-data-api) reads games by username with no sign-in, so it does **not** prove the account belongs to the user. The app must state it is not affiliated with Chess.com.
+- **Lichess:** supports [sign-in authorization](https://lichess.org/api), which does prove ownership.
+- Store the source site and its game id to prevent duplicates. Use `input_mode: import`.
+- **Assumption:** standard chess only; skip variants.
+- **Decided:** online games feed review and puzzles, are labeled as online, and do not count toward the OTB rating.
+- These are online games. They do not replace recording over-the-board play.
 
 ## Later modes write the same ply shape
 
 | Mode | How a ply gets confirmed |
 | --- | --- |
-| Manual | Piece → square → Confirm |
+| Manual | Piece type → square (which piece, if needed) → Confirm |
 | Voice | Heard move → (optional confirm) → same ply record |
 | Camera | Detected move → (optional confirm) → same ply record |
 

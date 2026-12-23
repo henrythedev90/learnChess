@@ -1,4 +1,4 @@
-# OTB Chess Practice App
+# BoardBook
 
 A mobile practice tool for **over-the-board (OTB)** chess players. Record real games, review mistakes with engine grades and an AI coach, then train on puzzles built from your own play.
 
@@ -16,7 +16,7 @@ Early planning. Product notes live in [`docs/`](docs/). No application source ye
 
 ## Core loop
 
-1. **Record** — Capture a physical game (manual entry first; later voice and camera; also PGN import)
+1. **Record** — Capture a physical game (manual entry first; later voice and camera). Online games can come in from Chess.com or Lichess
 2. **Review** — Server-side Stockfish grades moves and accuracy; an AI coach comments on the game
 3. **Train** — Puzzles from your mistakes (and later from rating, history, and accuracy patterns)
 
@@ -24,10 +24,12 @@ Early planning. Product notes live in [`docs/`](docs/). No application source ye
 
 You are notating a real board, not playing on the phone:
 
-1. Pick the piece that moved  
-2. See its legal squares (captures marked differently)  
-3. Tap the square that matches the real move  
+1. Pick the type of piece that moved, from pictures of the ones that can move  
+2. See a board highlighting only that type’s legal moves  
+3. Tap the square that matches the real move (and say which piece, if two could reach it)  
 4. Confirm — undo is always available  
+
+The board stays from your point of view for both players’ moves.
 
 Players choose White or Black at setup. Castling is shown as **0-0** / **0-0-0**. Works even if the wooden board has no coordinates. Grades appear only in review.
 
@@ -52,6 +54,7 @@ Players choose White or Black at setup. Castling is shown as **0-0** / **0-0-0**
 | **Node.js + TypeScript** | Backend API | Same language as the app; straightforward CRUD, auth, and job triggers |
 | **PostgreSQL** | Primary database | Relational fit for users, games, moves, shares, puzzles, and ratings history |
 | **Redis + job queue** | Background work | Analysis and AI coach generation are async; don’t block the API on Stockfish |
+| **Chess.com and Lichess APIs** | Online game history | Brings in games without asking users for PGN files |
 | **Stockfish (server worker)** | Move grades and accuracy | Consistent engine settings for every user; v1 is **server-only** (no on-device engine yet) |
 | **AI coach (LLM, TBD)** | Review comments and teaching notes | Explains mistakes in plain language after engine analysis; vendor not chosen yet |
 | **Python + OpenCV** *(later)* | Board vision for camera mode | Detect positions/moves from angled phone views; intentionally last because it’s the riskiest capture path |
@@ -65,7 +68,7 @@ Players choose White or Black at setup. Castling is shown as **0-0** / **0-0-0**
 ## Suggested build order
 
 1. Auth + app shell  
-2. Manual input and PGN import  
+2. Manual input and Chess.com / Lichess connection  
 3. Sounds and move-validation polish  
 4. Server analysis, review UI, AI coach notes  
 5. Puzzles, friends, and sharing  
@@ -100,4 +103,3 @@ In `docs/open-questions.md`, **P0 / P1 / P2…** means priority level:
 ## License
 
 Not specified yet.
-# learnChess

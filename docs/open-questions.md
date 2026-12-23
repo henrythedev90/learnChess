@@ -20,6 +20,10 @@ Ranked by how much each **blocks progress** on the next build phases. Higher = r
    Wireframe zeros vs PGN letter O.  
    *Blocks:* messy import/export bugs if deferred too long (small decision, high annoyance).
 
+**Also Phase 1: online games**  
+Which games to bring in (all, recent, or hand-picked; which speeds), and whether an unverified Chess.com username is acceptable. Check both services’ terms before a public release, especially before sharing their games.  
+*Blocks:* finishing the account connection.
+
 ## P1 — Blocks Phase 3 (analysis / AI coach) quality
 
 5. **Grade threshold reference and accuracy formula**  
@@ -85,7 +89,8 @@ Ranked by how much each **blocks progress** on the next build phases. Higher = r
 - AI coach primary in review; human comments via shares; coach accounts later.
 - Voice: live, both sides, eyes-free capable; still built after core learning loop.
 - Camera last.
-- Manual UX: piece → legal squares → confirm; undo; 0-0 / 0-0-0; no grades during entry.
+- Chess.com / Lichess connection replaces PGN file import.
+- Manual UX: piece type → legal moves on board → confirm; board never flips; undo; 0-0 / 0-0-0; no grades during entry.
 
 ## Suggested next decision session (short)
 

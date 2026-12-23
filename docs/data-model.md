@@ -74,6 +74,8 @@ Walkthrough of the v0 PostgreSQL draft (`schema.sql`), plus gaps and risks. No S
 | Gap | Why it matters |
 | --- | --- |
 | Auth tables / external auth ids | Login is required day one; draft has email/username only |
+| Linked Chess.com / Lichess accounts | Needs site, username, whether ownership is proven, secure token for Lichess, last sync |
+| Source site and external game id on games | Prevents duplicates and labels online games |
 | User settings (e.g. sound on/off) | Sound toggle is a feature; nowhere to persist |
 | Elo / rating history | Product must learn Elo; no columns or events |
 | AI coach comments | `move_comments.author_id` assumes a human user; no system/AI author model |

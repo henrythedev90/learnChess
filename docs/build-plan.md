@@ -27,21 +27,21 @@ Dependencies flow downward: do not start a phase until its “depends on” defi
 - Session survives app restart.
 - Logged-in user id available to all later writes.
 
-### Phase 1 — Manual input and PGN import
+### Phase 1 — Manual input and Chess.com / Lichess games
 
 **Depends on:** Phase 0.
 
 - Setup screen (color, opponent name, input mode Manual, visibility private).
-- Enter-move UX: piece → legal squares → confirm; castling 0-0 / 0-0-0; undo; orientation by owner color.
+- Enter-move UX: piece type → legal moves on board → which piece if needed → confirm; castling 0-0 / 0-0-0; undo; orientation by owner color.
 - Local SQLite persistence mid-game + sync to server.
-- PGN import into the same move model.
+- Connect a Chess.com or Lichess account and bring selected games into the same move model (no user-facing PGN import).
 - End-game result capture (minimum viable).
 
 **Definition of done**
 
 - You can record a full real OTB game by hand and reopen it after kill/relaunch.
 - Illegal moves cannot be confirmed.
-- Imported PGN appears as a normal owned game.
+- A game from either site appears as an owned game labeled online, and bringing it in twice makes no duplicate.
 - Special moves: castling, ep, promotion (with piece chooser) work.
 
 ### Phase 2 — Validation polish and sounds

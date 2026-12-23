@@ -20,7 +20,7 @@ Puzzles, AI coach tone, and progress over time all need a sense of strength. The
 - Connect Chess.com / Lichess (or similar) and import a rating.
 - **Pros:** less biased than pure self-report; updates possible.
 - **Cons:** OAuth and API work; online blitz ≠ OTB classical; account linkage privacy; more surface area for a solo builder.
-- **Fit:** nice later; not required to learn from your OTB games.
+- **Fit:** account connection is now in Phase 1 for game history, so its rating is cheap to read as a starting hint. Keep it separate from the OTB estimate.
 
 ### C. Placement puzzles
 
@@ -38,7 +38,7 @@ Puzzles, AI coach tone, and progress over time all need a sense of strength. The
 
 ### E. Hybrid (recommended)
 
-1. **Day one:** self-reported start (optional linked online later as a hint, not gospel).
+1. **Day one:** self-reported start (a connected online rating can serve as a hint, not gospel).
 2. **As games accumulate:** update an internal rating from results + accuracy signals with conservative K-factors / wide uncertainty while sample size is tiny.
 3. **Skip placement puzzles** until you have a real puzzle bank from user mistakes; then optional recalibration.
 4. Show rating as **estimate with uncertainty** (“about 1400, still learning”) so it does not feel like a fake FIDE badge.

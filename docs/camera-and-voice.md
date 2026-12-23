@@ -1,6 +1,6 @@
 # Camera and voice
 
-Both features are **late** in the build order because they are high-variance. Manual entry + PGN must already produce the same game model before these adapters ship.
+Both features are **late** in the build order because they are high-variance. Manual entry and online games must already produce the same game model before these adapters ship.
 
 ## Voice (product intent — decided)
 
@@ -55,4 +55,4 @@ No input mode may bypass **legality**. Voice and camera propose; rules engine va
 
 ## Dependency on earlier phases
 
-Voice and camera should not invent a second game format. If SQLite sync, move rows, and review already work from manual/PGN, these features are “only” capture UX + confidence/confirm design.
+Voice and camera should not invent a second game format. If SQLite sync, move rows, and review already work from manual and online games, these features are “only” capture UX + confidence/confirm design.
